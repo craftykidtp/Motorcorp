@@ -1,0 +1,86 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Superbike Showcase — Motorcorp{% endblock %}
+{% block extra_head %}
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<link rel="stylesheet" href="{% static 'css/superbike_showcase.css' %}">
+{% endblock %}
+{% block content %}
+<section class="sb-hero">
+  <div class="sb-hero-copy">
+    <p class="eyebrow">MOTORCORP / THE 3D COLLECTION</p>
+    <h1>Icons. In <em>every</em> dimension.</h1>
+    <p>Explore a hand-picked collection of superbikes and performance icons. Rotate the machines, inspect the details and compare indicative prices.</p>
+    <a class="sb-hero-cta" href="#sb-collection">EXPLORE THE COLLECTION <span>↓</span></a>
+  </div>
+  <div class="sb-hero-art"><span class="sb-orbit sb-orbit-one"></span><span class="sb-orbit sb-orbit-two"></span><div class="sb-hero-stamp">M<br><small>3D</small></div><span class="sb-hero-caption">BUILT TO BE EXPERIENCED</span></div>
+</section>
+<section class="sb-intro" id="sb-collection">
+  <div><p class="eyebrow">THE SHOWCASE / {{ bikes|length|stringformat:"02d" }} MACHINES</p><h2>Meet the machines.</h2></div>
+  <p>Drag to rotate · Scroll or pinch to zoom · Prices are indicative references, not live dealer quotations.</p>
+</section>
+<div class="sb-grid">
+{% for bike in bikes %}
+  <article class="sb-card" id="{{ bike.slug }}">
+    <div class="sb-viewer-wrap">
+      <div class="sb-viewer-top"><span>3D MODEL / {{ forloop.counter|stringformat:"02d" }}</span><span class="sb-viewer-status">INTERACTIVE</span></div>
+      <model-viewer src="{% static 'models/' %}{{ bike.glb|urlencode }}" alt="3D model of {{ bike.make }} {{ bike.name }}" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1" environment-image="neutral" interaction-prompt="auto" loading="lazy">
+        <div slot="poster" class="sb-model-poster"><span>3D MODEL</span><strong>{{ bike.make }} {{ bike.name }}</strong><small>Please wait while the bikes load. This may take a few moments.</small></div>
+        <div slot="error" class="sb-model-error">Unable to load bikes. Please wait a moment and try again.</div>
+      </model-viewer>
+      <div class="sb-viewer-hint">↔ DRAG TO ROTATE <span>SCROLL TO ZOOM</span></div>
+    </div>
+    <div class="sb-card-body">
+      <div class="sb-card-kicker">{{ bike.make|upper }} <span>·</span> {{ bike.year }}</div>
+      <h3>{{ bike.name }}</h3>
+      <p class="sb-description">{{ bike.description }}</p>
+      <div class="sb-specs">
+        <div><small>ENGINE</small><strong>{{ bike.engine }}</strong></div>
+        <div><small>OUTPUT</small><strong>{{ bike.power }}</strong></div>
+        <div><small>CLASS</small><strong>{{ bike.type }}</strong></div>
+      </div>
+      <div class="sb-price-row"><div><small>INDICATIVE PRICE</small><strong>{{ bike.price }}</strong></div><a href="#sb-pricing">PRICE NOTES ↗</a></div>
+      <p class="sb-price-note">{{ bike.price_note }}</p>
+      <div class="sb-purchase-enquiry" style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(160,190,185,.18);">
+        <h4 style="margin:0 0 8px;color:#f4f1e9;font-size:17px;">Interested in this motorcycle?</h4>
+        <p style="margin:0 0 14px;color:#9bb5b4;font-size:13px;">Request a meeting with Motorcorp to discuss availability, condition, pricing and the purchase process.</p>
+        {% if user.is_authenticated %}
+          <details>
+            <summary class="sb-hero-cta" style="display:inline-flex;cursor:pointer;list-style:none;">REQUEST A PURCHASE MEETING <span>↗</span></summary>
+            <form method="post" action="{% url 'superbike_showcase' %}" style="margin-top:16px;display:grid;gap:12px;">
+              {% csrf_token %}
+              <input type="hidden" name="bike_slug" value="{{ bike.slug }}">
+              <label style="display:grid;gap:6px;color:#a9c1bf;font-size:12px;letter-spacing:.08em;">PREFERRED MEETING
+                <select name="meeting_mode" class="form-control">
+                  <option value="in_person">In person at Motorcorp</option>
+                  <option value="video">Video meeting</option>
+                  <option value="phone">Phone call</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:6px;color:#a9c1bf;font-size:12px;letter-spacing:.08em;">PREFERRED DATE (OPTIONAL)
+                <input type="date" name="preferred_date" class="form-control">
+              </label>
+              <label style="display:grid;gap:6px;color:#a9c1bf;font-size:12px;letter-spacing:.08em;">PHONE NUMBER (OPTIONAL)
+                <input type="tel" name="phone" class="form-control" maxlength="30" placeholder="Your contact number">
+              </label>
+              <label style="display:grid;gap:6px;color:#a9c1bf;font-size:12px;letter-spacing:.08em;">QUESTIONS OR NOTES (OPTIONAL)
+                <textarea name="notes" class="form-control" rows="3" maxlength="700" placeholder="Tell us what you would like to discuss..."></textarea>
+              </label>
+              <button type="submit" class="button button-primary">Send meeting request</button>
+            </form>
+          </details>
+        {% else %}
+          <a class="sb-hero-cta" href="/login/?next=/superbikes/">SIGN IN TO REQUEST A MEETING <span>↗</span></a>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}
+</div>
+<section class="sb-pricing" id="sb-pricing">
+  <div class="sb-pricing-heading"><p class="eyebrow">THE PRICE INDEX</p><h2>Know the numbers.</h2><p>Indicative reference bands for orientation only. Many models shown are discontinued, collectible or track-only; actual asking prices vary by year, condition, provenance, taxes and availability.</p></div>
+  <div class="sb-price-table">
+    {% for bike in bikes %}<div class="sb-price-line"><span>{{ bike.make }} {{ bike.name }} <small>{{ bike.year }}</small></span><strong>{{ bike.price }}</strong></div>{% endfor %}
+  </div>
+  <p class="sb-disclaimer">*Not an official quotation, valuation or guaranteed current on-road price. Verify with an authorised dealer or specialist before purchase. Specifications and output can differ by market and model year.</p>
+</section>
+{% endblock %}

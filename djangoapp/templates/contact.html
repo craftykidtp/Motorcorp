@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Contact the Workshop — Motorcorp{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="eyebrow">MOTORCORP / WORKSHOP ENQUIRIES</p><h1>Start with a conversation.</h1><p class="muted">For a service booking, sign in and submit your motorcycle, preferred date and concern. The workshop will review the request and confirm the next step.</p></section>
+<section class="content-card form-section"><p class="eyebrow">SERVICE REQUESTS</p><h2>Keep the details together.</h2><p>Motorcorp stores service requests against your account and registered motorcycle, so the workshop can track the queue and your service history.</p>{% if user.is_authenticated %}<a class="button button-primary" href="{% url 'appointment_add' %}">Request a workshop appointment ↗</a>{% else %}<a class="button button-primary" href="{% url 'login' %}?next={% url 'appointment_add' %}">Sign in to request a service ↗</a>{% endif %}</section>
+{% endblock %}

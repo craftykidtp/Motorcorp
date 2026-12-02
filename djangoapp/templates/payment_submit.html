@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Booking token — Motorcorp{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <p class="eyebrow">WORKSHOP / BOOKING TOKEN</p>
+    <h1>Confirm your booking token.</h1>
+    <p class="muted">
+        Appointment #{{ appointment.pk }}
+        · {{ appointment.motorcycle.model }}
+        · {{ appointment.motorcycle.registration_number }}
+    </p>
+</section>
+
+<div class="form-panel payment-panel">
+
+    <div class="payment-summary">
+        <div>
+            <span class="eyebrow">SELECTED SERVICE</span>
+            <h2>
+                {{ appointment.service_pricing.service.name|default:"Workshop service" }}
+            </h2>
+            <p class="muted">
+                {{ appointment.service_pricing.motorcycle_model|default:appointment.motorcycle.model }}
+            </p>
+        </div>
+
+        <div class="price-pair">
+            <div>
+                <small>ESTIMATED SERVICE PRICE</small>
+                <strong>₹{{ appointment.quoted_total }}</strong>
+            </div>
+
+            <div>
+                <small>BOOKING TOKEN DUE</small>
+                <strong class="token-price">
+                    ₹{{ appointment.token_amount }}
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-qr">
+
+        <img
+            class="upi-qr-placeholder"
+            src="{% static 'motorcorp_upi_qr_placeholder.png' %}"
+            alt="Motorcorp official UPI payment QR code"
+        >
+
+        <div>
+            <p class="eyebrow">MANUAL UPI VERIFICATION</p>
+
+            <h2>Scan the workshop QR.</h2>
+
+            <p class="muted">
+                Scan the QR code using your preferred UPI application
+                and pay the booking token amount displayed above.
+                After completing payment, enter the exact UPI
+                transaction reference (UTR) below.
+            </p>
+
+            <p class="small-note">
+                Payment submissions remain pending until an authorised
+                Motorcorp staff member verifies the transaction against
+                the actual bank or UPI statement.
+            </p>
+        </div>
+
+    </div>
+
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+
+        <div class="field">
+            <label for="amount">Amount paid (₹)</label>
+
+            <input
+                class="form-control"
+                id="amount"
+                name="amount"
+                type="number"
+                min="1"
+                step="0.01"
+                value="{{ appointment.token_amount }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="upi_reference">
+                UPI transaction reference / UTR
+            </label>
+
+            <input
+                class="form-control"
+                id="upi_reference"
+                name="upi_reference"
+                maxlength="80"
+                required
+                autocomplete="off"
+                placeholder="Enter your UPI transaction reference"
+            >
+        </div>
+
+        <button class="button button-primary" type="submit">
+            Submit payment reference for verification
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

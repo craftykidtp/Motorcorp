@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Profile · Motorcorp{% endblock %}
+{% block content %}
+<div class="form-layout">
+  <div class="form-intro">
+    <p class="eyebrow">ACCOUNT / PROFILE</p>
+    <h1>Your account.</h1>
+    <p class="muted">{{ user.get_full_name|default:user.username }} · {{ user.email }}</p>
+    <div style="display:flex;align-items:center;gap:16px;margin-top:28px;">
+      {% if profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" alt="Your profile photograph" style="width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid #ffbe68;box-shadow:0 8px 28px rgba(0,0,0,.25);">
+      {% else %}
+        <span aria-label="Profile photo placeholder" style="width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#173036;color:#ffbe68;border:2px solid rgba(255,190,104,.65);font:800 36px Manrope,sans-serif;">{{ user.first_name|default:user.username|first|upper }}</span>
+      {% endif %}
+      <div>
+        <strong style="display:block;color:#f4f1e9;">Profile photograph</strong>
+        <small class="muted">{% if profile.profile_image %}Your photo is saved and visible on the navigation bar.{% else %}Add a photo to personalise your account.{% endif %}</small>
+      </div>
+    </div>
+  </div>
+  <form method="post" enctype="multipart/form-data" class="panel form-panel">
+    {% csrf_token %}
+    <div class="field">
+      <label>Profile photograph</label>
+      {{ form.profile_image }}
+      <small>JPG, PNG or WEBP · Maximum 3 MB.</small>
+    </div>
+    <button class="button button-primary button-wide">Save profile</button>
+  </form>
+</div>
+{% endblock %}

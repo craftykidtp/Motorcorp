@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Spare - Motorcorp{% endblock %}
+
+{% block content %}
+<section class="content-card narrow-card">
+    <h2>Edit inventory item</h2>
+    <form method="post" class="data-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Update Spare</button>
+        <a class="button button-secondary" href="{% url 'spares' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Motorcorp — Independent Motorcycle Care & Customisation{% endblock %}
+{% block content %}
+<section class="landing-hero"><div class="hero-copy"><p class="eyebrow">INDEPENDENT MOTORCYCLE WORKSHOP · EST. 2026</p><h1>For the love of<br><em>the machine.</em></h1><p class="hero-lede">Thoughtful maintenance. Considered customisation. A better relationship with every motorcycle you ride.</p><div class="hero-actions"><a class="button button-primary" href="{% url 'catalogue' %}">Explore motorcycles <span>↗</span></a><a class="button button-quiet" href="#services">Discover our workshop</a></div><div class="hero-footnote"><span>01 / 03</span><span>ENGINEERING · CARE · CRAFT</span></div></div><div class="hero-art"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-stamp">MC<br><small>WORKS</small></div><div class="hero-caption"><span>THE MOTORCORP APPROACH</span><strong>Built around your ride.</strong></div></div></section>
+<section class="manifesto section-space"><div><p class="eyebrow">OUR PHILOSOPHY</p><h2>Good work is felt<br>long after the ride.</h2></div><p class="manifesto-copy">Motorcorp is an independent motorcycle care and customisation workshop. We bring practical workshop knowledge, transparent service records and considered upgrades together in one place — so your machine gets the attention it deserves.</p></section>
+<section class="section-space" id="services"><div class="section-heading"><div><p class="eyebrow">WHAT WE DO</p><h2>Workshop, with intention.</h2></div><a class="text-link" href="{% url 'login' %}">Manage your motorcycle ↗</a></div><div class="service-grid"><article class="service-tile"><span class="tile-number">01</span><div class="tile-icon">⚙</div><h3>Periodic maintenance</h3><p>Oil, filters, fluids, inspection and scheduled care for the kilometres ahead.</p><a href="{% url 'login' %}">Book a service ↗</a></article><article class="service-tile"><span class="tile-number">02</span><div class="tile-icon">⌁</div><h3>Diagnostics & repair</h3><p>Methodical checks and clear explanations before work begins.</p><a href="{% url 'login' %}">Request an inspection ↗</a></article><article class="service-tile"><span class="tile-number">03</span><div class="tile-icon">✳</div><h3>Custom department</h3><p>Paint, wheels, ergonomics and carefully selected upgrades.</p><a href="{% url 'custom_studio' %}">Explore custom work ↗</a></article><article class="service-tile"><span class="tile-number">04</span><div class="tile-icon">◉</div><h3>Ownership records</h3><p>Service history, component notes and upcoming maintenance in your personal garage.</p><a href="{% url 'register' %}">Create your garage ↗</a></article></div></section>
+<section class="feature-band section-space"><div class="feature-visual"><div class="blueprint-grid"></div><div class="blueprint-bike">M / 04</div><span>ENGINEERING NOTE · 004</span></div><div class="feature-copy"><p class="eyebrow">INSIDE THE MACHINE</p><h2>Understand what<br>moves you.</h2><p>Explore a guided component breakdown and learn how the systems of a motorcycle work together. A workshop should make engineering easier to understand, not harder.</p><a class="button button-secondary" href="{% url 'engineering' %}">Enter the engineering lab ↗</a></div></section>
+<section class="section-space"><div class="section-heading"><div><p class="eyebrow">THE MOTORCYCLE INDEX</p><h2>Find your machine.</h2></div><a class="text-link" href="{% url 'catalogue' %}">View the catalogue ↗</a></div><div class="mini-catalogue">{% for bike in featured_bikes %}<a class="mini-bike" href="{% url 'catalogue' %}"><span>{{ bike.manufacturer|upper }}</span><strong>{{ bike.model_name }}</strong><small>{{ bike.displacement_cc }} CC · {{ bike.category|upper }}</small></a>{% empty %}<a class="mini-bike" href="{% url 'catalogue' %}"><span>THE INDEX</span><strong>Explore the catalogue</strong><small>Multi-brand motorcycles</small></a>{% endfor %}</div></section>
+<section class="journal-callout section-space"><div><p class="eyebrow">THE MOTORCORP JOURNAL</p><h2>Stories from the<br>workshop floor.</h2><p>Notes on maintenance, engineering, riding culture and the details that make a motorcycle yours.</p><a class="text-link" href="{% url 'journal' %}">Read the journal ↗</a></div><div class="journal-cover"><span>MC / JOURNAL</span><strong>THE<br>DETAILS<br>MATTER.</strong><small>ISSUE 001 · WORKSHOP NOTES</small></div></section>
+<section class="closing-cta">
+{% if user.is_authenticated %}
+  <p class="eyebrow">WELCOME BACK TO MOTORCORP</p>
+  <h2>Your machine. Your journey.</h2>
+  <p>Manage your motorcycles, follow workshop progress and keep your ownership history close — all from your Motorcorp dashboard.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="{% url 'home' %}">Go to My Motorcorp <span>↗</span></a>
+    <a class="button button-quiet" href="{% url 'catalogue' %}">Explore motorcycles</a>
+  </div>
+{% else %}
+  <p class="eyebrow">YOUR MACHINE, YOUR STORY</p>
+  <h2>Let's keep it moving.</h2>
+  <p>Create an account to register your motorcycle, follow service progress and keep its history close.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="{% url 'register' %}">Create your account</a>
+    <a class="button button-quiet" href="{% url 'login' %}">Already a member? Sign in</a>
+  </div>
+{% endif %}
+</section>
+{% endblock %}

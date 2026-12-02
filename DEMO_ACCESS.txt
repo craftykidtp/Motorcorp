@@ -1,0 +1,15 @@
+MOTORCORP DEMONSTRATION ACCOUNTS
+
+Administrator
+Username: admin
+Password: admin123456789@10
+
+Demo customer
+Username: rider.demo
+Password: MotorcorpRider@2026!
+
+Demo workshop staff
+Username: workshop.demo
+Password: MotorcorpWorkshop@2026!
+
+All demo accounts are for local academic evaluation. Change passwords after submission. The UPI references in the seeded database are synthetic and must never be presented as real payments.

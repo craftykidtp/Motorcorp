@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Edit inventory item · Motorcorp{% endblock %}
+{% block extra_head %}
+<style>
+.spare-edit{--night:#071317;--panel:#10262b;--teal:#02a0a0;--orange:#ffbd65;--cream:#f4f0e8;--muted:#9aadae;max-width:920px;margin:0 auto;color:var(--cream)}
+.spare-edit .edit-head{padding:12px 0 25px;border-bottom:1px solid rgba(195,220,215,.13);margin-bottom:24px}
+.spare-edit .eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;color:#20c0ba;text-transform:uppercase;margin:0 0 12px}
+.spare-edit h1{font:800 clamp(32px,4vw,48px)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:0 0 10px}
+.spare-edit h1 em{font-style:normal;color:var(--orange)}
+.spare-edit .muted{color:var(--muted);font-size:12px;line-height:1.7;margin:0;max-width:660px}
+.spare-edit .edit-panel{background:linear-gradient(145deg,#122a2f,#0d2025);border:1px solid rgba(195,220,215,.14);padding:24px;max-width:720px}
+.spare-edit .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spare-edit .field{min-width:0}.spare-edit .field.full{grid-column:1/-1}
+.spare-edit label{display:block;color:#dbe4df;font-size:10px;font-weight:700;margin:0 0 7px}
+.spare-edit input:not([type=file]),.spare-edit select,.spare-edit textarea{width:100%;min-height:42px;background:#081a1f!important;border:1px solid rgba(163,194,188,.22)!important;color:#f4f0e8!important;border-radius:3px;padding:10px 11px;font:500 12px "DM Sans",sans-serif;outline:none;box-shadow:none!important}
+.spare-edit input:focus,.spare-edit select:focus,.spare-edit textarea:focus{border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(2,160,160,.12)!important}
+.spare-edit input[type=file]{width:100%;padding:9px;background:#081a1f;border:1px solid rgba(163,194,188,.22);color:#dbe4df;font-size:10px}
+.spare-edit .helptext{display:block;color:#829b9b;font-size:9px;line-height:1.5;margin-top:5px}
+.spare-edit .errorlist{margin:5px 0 0;padding:0;list-style:none;color:#ff9d91;font-size:10px}
+.spare-edit .current-image{display:block;width:180px;height:120px;object-fit:contain;background:#f4f3ed;border:1px solid rgba(195,220,215,.14);padding:6px;margin:0 0 12px}
+.spare-edit .upload-box{padding:15px;border:1px dashed rgba(2,160,160,.45);background:rgba(2,160,160,.045)}
+.spare-edit .upload-note{font-size:9px;color:#8fa6a5;line-height:1.6;margin:7px 0 0}
+.spare-edit .edit-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;padding-top:17px;border-top:1px solid rgba(195,220,215,.13)}
+.spare-edit .action{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:10px 16px;border-radius:3px;text-decoration:none;border:1px solid transparent;font-size:10px;font-weight:800;cursor:pointer}
+.spare-edit .primary{background:var(--orange);color:#18211f}.spare-edit .primary:hover{background:#ffd18d}
+.spare-edit .secondary{background:rgba(2,160,160,.12);border-color:rgba(2,160,160,.45);color:#55d5ce}.spare-edit .secondary:hover{background:rgba(2,160,160,.22)}
+.spare-edit .preview{display:none;max-width:180px;max-height:120px;object-fit:contain;background:#f4f3ed;padding:5px;margin-top:10px}.spare-edit .preview.show{display:block}
+@media(max-width:620px){.spare-edit .edit-grid{grid-template-columns:1fr}.spare-edit .field.full{grid-column:auto}.spare-edit .edit-panel{padding:17px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="spare-edit">
+  <section class="edit-head"><p class="eyebrow">MOTORCORP / WORKSHOP OPERATIONS / INVENTORY</p><h1>Update <em>{{ part.name }}.</em></h1><p class="muted">Edit the part details, price, available quantity or product photograph. Completed service records retain their original unit price.</p></section>
+  <section class="edit-panel">
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+      <div class="edit-grid">
+      {% for field in form.visible_fields %}
+        {% if field.name == "image" %}
+          <div class="field full">
+            <label for="{{ field.id_for_label }}">Product photograph</label>
+            {% if part.image %}<img class="current-image" src="{{ part.image.url }}" alt="Current {{ part.name }} image">{% elif part.image_asset %}<img class="current-image" src="{% static 'images/products/' %}{{ part.image_asset }}" alt="Current {{ part.name }} image">{% endif %}
+            <div class="upload-box">{{ field }}<p class="upload-note">Choose a new JPG, JPEG, PNG or WEBP image (maximum 5 MB). Leave it unchanged to keep the current image. Use the clear checkbox to remove an uploaded image and return to the catalogue fallback.</p></div>
+            <img id="editImagePreview" class="preview" alt="New image preview">{{ field.errors }}
+          </div>
+        {% else %}
+          <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}{{ field.errors }}</div>
+        {% endif %}
+      {% endfor %}
+      </div>
+      <div class="edit-actions"><button class="action primary" type="submit">Save inventory changes ↗</button><a class="action secondary" href="{% url 'workshop_inventory' %}">Cancel</a></div>
+    </form>
+  </section>
+</div>
+<script>
+(() => { const input=document.getElementById("id_image"); const preview=document.getElementById("editImagePreview"); if(!input||!preview)return; input.addEventListener("change",()=>{const file=input.files&&input.files[0];if(!file){preview.removeAttribute("src");preview.classList.remove("show");return;}if(!file.type.startsWith("image/")){input.value="";preview.removeAttribute("src");preview.classList.remove("show");return;}preview.src=URL.createObjectURL(file);preview.classList.add("show");}); })();
+</script>
+{% endblock %}

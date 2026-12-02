@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Parts inventory · Motorcorp{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Motorcorp workshop inventory — page-scoped styles */
+.spares-page{--sp-night:#071317;--sp-panel:#10262b;--sp-panel-2:#132e33;--sp-teal:#02a0a0;--sp-orange:#ffbd65;--sp-cream:#f4f0e8;--sp-muted:#9aadae;--sp-line:rgba(195,220,215,.13);color:var(--sp-cream)}
+.spares-page *{box-sizing:border-box}
+.sp-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;padding:8px 0 28px;border-bottom:1px solid var(--sp-line);margin-bottom:24px}
+.sp-kicker{font-size:9px;font-weight:800;letter-spacing:.2em;color:#20c0ba;margin:0 0 12px;text-transform:uppercase}
+.sp-hero h1{font:700 clamp(34px,4.6vw,54px)/1.03 Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 12px}
+.sp-hero h1 em{color:var(--sp-orange);font-style:normal}
+.sp-hero-copy{max-width:660px;color:var(--sp-muted);line-height:1.75;font-size:13px;margin:0}
+.sp-hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:11px 16px;border:1px solid transparent;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s,color .18s;white-space:nowrap}
+.sp-button:hover{transform:translateY(-1px)}
+.sp-button-primary{background:var(--sp-orange);color:#18211f}.sp-button-primary:hover{background:#ffd18d;color:#18211f}
+.sp-button-secondary{background:rgba(2,160,160,.12);border-color:rgba(2,160,160,.45);color:#55d5ce}.sp-button-secondary:hover{background:rgba(2,160,160,.22);border-color:#20c0ba}
+.sp-button-danger{background:rgba(228,125,112,.1);border-color:rgba(228,125,112,.3);color:#f09a8f}.sp-button-danger:hover{background:rgba(228,125,112,.2)}
+.sp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:25px}
+.sp-stat{background:linear-gradient(145deg,#122a2f,#0d2025);border:1px solid var(--sp-line);padding:17px 19px;min-height:104px;position:relative;overflow:hidden}
+.sp-stat:after{content:"";position:absolute;width:92px;height:92px;right:-35px;top:-37px;border:1px solid rgba(2,160,160,.2);border-radius:50%;box-shadow:0 0 0 12px rgba(2,160,160,.035),0 0 0 24px rgba(2,160,160,.02)}
+.sp-stat-label{display:block;color:#8fa6a5;font-size:8px;letter-spacing:.17em;font-weight:800;text-transform:uppercase}
+.sp-stat-value{display:block;color:var(--sp-orange);font:800 30px/1.2 Manrope,sans-serif;margin-top:8px}
+.sp-stat-note{display:block;color:var(--sp-muted);font-size:10px;margin-top:3px}
+.sp-layout{display:grid;grid-template-columns:minmax(285px,.78fr) minmax(0,1.55fr);gap:16px;align-items:start}
+.sp-panel{background:linear-gradient(150deg,rgba(19,46,51,.96),rgba(13,32,37,.98));border:1px solid var(--sp-line);padding:22px;min-width:0}
+.sp-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:19px}
+.sp-eyebrow{font-size:8px;letter-spacing:.19em;color:#20c0ba;font-weight:800;margin:0 0 8px;text-transform:uppercase}
+.sp-panel h2{font:700 20px/1.2 Manrope,sans-serif;letter-spacing:-.035em;margin:0 0 7px}
+.sp-panel-sub{font-size:11px;color:var(--sp-muted);line-height:1.65;margin:0}
+.sp-role-pill{display:inline-flex;align-items:center;border:1px solid rgba(255,189,101,.35);background:rgba(255,189,101,.08);color:var(--sp-orange);padding:6px 9px;font-size:8px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;white-space:nowrap}
+.sp-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.sp-form .sp-field{min-width:0}
+.sp-field label{display:block;color:#dbe4df;font-size:10px;font-weight:700;margin:0 0 7px}
+.sp-field input,.sp-field select,.sp-field textarea{width:100%;min-height:42px;background:#081a1f!important;border:1px solid rgba(163,194,188,.22)!important;color:#f4f0e8!important;border-radius:3px;padding:10px 11px;font:500 12px "DM Sans",sans-serif;outline:none;box-shadow:none!important}
+.sp-field input:focus,.sp-field select:focus,.sp-field textarea:focus{border-color:#02a0a0!important;box-shadow:0 0 0 3px rgba(2,160,160,.12)!important}
+.sp-field select{color-scheme:dark}.sp-field textarea{min-height:86px;resize:vertical}
+.sp-field .helptext,.sp-field .help-text{display:block;color:#829b9b;font-size:9px;line-height:1.5;margin-top:5px}
+.sp-field ul.errorlist{margin:5px 0 0;padding:0;list-style:none;color:#ff9d91;font-size:10px}
+.sp-upload-box{border:1px dashed rgba(2,160,160,.48);background:rgba(2,160,160,.045);padding:14px;display:flex;align-items:center;gap:13px;min-height:86px}
+.sp-upload-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(255,189,101,.42);color:#ffbd65;font-size:20px;background:rgba(255,189,101,.06)}
+.sp-upload-copy{min-width:0;flex:1}.sp-upload-copy strong{display:block;color:#f4f0e8;font:700 11px Manrope,sans-serif;margin-bottom:4px}.sp-upload-copy span{display:block;color:#8fa6a5;font-size:9px;line-height:1.5}
+.sp-upload-box input[type=file]{display:block;width:100%;max-width:100%;min-height:34px;margin-top:7px;padding:6px;background:#081a1f!important;border:1px solid rgba(163,194,188,.2)!important;color:#cbd8d3!important;font-size:10px}
+.sp-upload-preview{display:none;max-width:100%;max-height:118px;margin:10px 0 0;border:1px solid var(--sp-line);background:#f4f3ed;object-fit:contain;padding:5px}
+.sp-upload-preview.is-visible{display:block}
+.sp-current-image{width:100%;max-width:170px;max-height:120px;object-fit:contain;background:#f4f3ed;border:1px solid var(--sp-line);padding:6px;display:block;margin-bottom:12px}
+.sp-image-meta{font-size:9px;color:#8da3a2;line-height:1.6;margin:6px 0 0}
+.sp-form-errors{grid-column:1/-1;color:#ff9d91;font-size:11px}
+.sp-field-full{grid-column:1/-1}
+.sp-form-footer{grid-column:1/-1;border-top:1px solid var(--sp-line);padding-top:14px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.sp-form-note{font-size:9px;color:#8da3a2;line-height:1.6;margin:0;max-width:230px}
+.sp-inventory-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.sp-inventory-head h2{font:700 21px Manrope;margin:0 0 5px}
+.sp-inventory-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp-search{width:min(260px,100%);height:40px;background:#081a1f;border:1px solid rgba(163,194,188,.2);color:var(--sp-cream);padding:0 12px;outline:none;border-radius:3px;font-size:11px}
+.sp-search:focus{border-color:var(--sp-teal);box-shadow:0 0 0 3px rgba(2,160,160,.1)}
+.sp-filter{height:40px;background:#081a1f;border:1px solid rgba(163,194,188,.2);color:#dbe4df;padding:0 10px;border-radius:3px;font-size:10px;outline:none;max-width:170px}
+.sp-table-wrap{overflow-x:auto;border:1px solid var(--sp-line)}
+.sp-table{width:100%;border-collapse:collapse;min-width:650px;background:rgba(7,19,23,.24)}
+.sp-table th{background:#0b1d22;color:#8ea8a6;font-size:8px;letter-spacing:.15em;text-transform:uppercase;text-align:left;padding:13px 14px;border-bottom:1px solid var(--sp-line);font-weight:800;white-space:nowrap}
+.sp-table td{padding:13px 14px;border-bottom:1px solid rgba(195,220,215,.09);font-size:11px;color:#d7e0dc;vertical-align:middle}
+.sp-table tr:last-child td{border-bottom:0}.sp-table tbody tr{transition:background .16s}.sp-table tbody tr:hover{background:rgba(2,160,160,.055)}
+.sp-part-cell{display:flex;align-items:center;gap:11px;min-width:190px}
+.sp-part-image{width:54px;height:46px;flex:0 0 54px;display:grid;place-items:center;background:#f4f3ed;border-radius:3px;overflow:hidden}
+.sp-part-image img{width:100%;height:100%;object-fit:contain;padding:4px;display:block}
+.sp-part-fallback{font:800 18px Manrope;color:#071317}
+.sp-part-name{font:700 12px Manrope;color:#f4f0e8;display:block}
+.sp-part-id{display:block;color:#79918f;font-size:8px;letter-spacing:.09em;margin-top:3px}
+.sp-category{display:inline-flex;padding:5px 8px;background:rgba(2,160,160,.09);border:1px solid rgba(2,160,160,.2);color:#79d9d1;font-size:9px;border-radius:2px}
+.sp-price{font:700 12px Manrope;color:var(--sp-orange);white-space:nowrap}
+.sp-stock{display:inline-flex;align-items:center;gap:6px;font-size:10px;white-space:nowrap}
+.sp-stock-dot{width:6px;height:6px;border-radius:50%;background:#79c5a4;display:inline-block}
+.sp-stock.low .sp-stock-dot{background:var(--sp-orange)}.sp-stock.empty .sp-stock-dot{background:#e47d70}
+.sp-actions{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.sp-actions .sp-button{min-height:31px;padding:7px 10px;font-size:9px}
+.sp-inline-form{display:inline;margin:0}
+.sp-empty{padding:38px 18px;text-align:center;color:var(--sp-muted)}.sp-empty-mark{width:44px;height:44px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid rgba(2,160,160,.32);color:#48c9c3;font:700 22px Manrope;border-radius:50%}.sp-empty h3{font:700 15px Manrope;color:var(--sp-cream);margin:0 0 6px}.sp-empty p{font-size:11px;margin:0 auto 14px;max-width:370px;line-height:1.65}
+.sp-footnote{margin:14px 0 0;color:#78908f;font-size:9px;line-height:1.7}
+.sp-readonly{padding:13px;background:rgba(2,160,160,.07);border:1px solid rgba(2,160,160,.2);color:#a9c2bd;font-size:10px;line-height:1.6}
+.sp-readonly strong{color:#ffbd65;display:block;font-size:8px;letter-spacing:.14em;margin-bottom:4px}
+@media(max-width:980px){.sp-layout{grid-template-columns:1fr}.sp-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.sp-hero{align-items:flex-start;flex-direction:column}.sp-hero-actions{width:100%}.sp-stats{grid-template-columns:1fr 1fr}.sp-layout{gap:12px}.sp-panel{padding:17px}.sp-inventory-head{align-items:stretch;flex-direction:column}.sp-inventory-tools{width:100%}.sp-search{flex:1;min-width:160px}.sp-form{grid-template-columns:1fr}.sp-field-full,.sp-form-errors,.sp-form-footer{grid-column:auto}.sp-form-footer{align-items:stretch;flex-direction:column}.sp-form-footer .sp-button{width:100%}}
+@media(max-width:420px){.sp-stats{grid-template-columns:1fr}.sp-hero h1{font-size:36px}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="spares-page">
+    <section class="sp-hero">
+        <div>
+            <p class="sp-kicker">MOTORCORP / WORKSHOP OPERATIONS</p>
+            <h1>Parts, <em>accounted for.</em></h1>
+            <p class="sp-hero-copy">A clear view of the consumables and replacement parts that keep the workshop moving. Update stock carefully; service records preserve the price of every part used.</p>
+        </div>
+        <div class="sp-hero-actions">
+            <a class="sp-button sp-button-secondary" href="{% url 'workshop' %}">← Service queue</a>
+            <a class="sp-button sp-button-primary" href="#add-part">＋ Add inventory item</a>
+        </div>
+    </section>
+
+    <section class="sp-stats" aria-label="Inventory summary">
+        <article class="sp-stat"><span class="sp-stat-label">CATALOGUE ITEMS</span><strong class="sp-stat-value" id="spTotalItems">{{ parts|length|stringformat:"02d" }}</strong><span class="sp-stat-note">Unique inventory records</span></article>
+        <article class="sp-stat"><span class="sp-stat-label">TOTAL UNITS IN STOCK</span><strong class="sp-stat-value" id="spTotalUnits">—</strong><span class="sp-stat-note">Across all listed parts</span></article>
+        <article class="sp-stat"><span class="sp-stat-label">LOW / OUT OF STOCK</span><strong class="sp-stat-value" id="spLowStock">—</strong><span class="sp-stat-note">Five units or fewer</span></article>
+    </section>
+
+    <div class="sp-layout">
+        <section class="sp-panel" id="add-part">
+            <div class="sp-panel-head">
+                <div><p class="sp-eyebrow">INVENTORY ENTRY</p><h2>Add a spare part</h2><p class="sp-panel-sub">Create a catalogue record with its category, unit price and available quantity.</p></div>
+                <span class="sp-role-pill">Staff only</span>
+            </div>
+            <form method="post" class="sp-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form.visible_fields %}
+                    {% if field.name == "image" %}
+                    <div class="sp-field sp-field-full">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <div class="sp-upload-box">
+                            <span class="sp-upload-mark">＋</span>
+                            <div class="sp-upload-copy">
+                                <strong>Attach a product photograph</strong>
+                                <span>JPG, JPEG, PNG or WEBP · up to 5 MB. The image is stored with this inventory record.</span>
+                                {{ field }}
+                            </div>
+                        </div>
+                        <img id="spImagePreview" class="sp-upload-preview" alt="Selected spare-part preview">
+                        {{ field.errors }}
+                    </div>
+                    {% else %}
+                    <div class="sp-field {% if field.name == 'name' or field.name == 'category' %}sp-field-full{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+                        {{ field.errors }}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+                <div class="sp-form-footer">
+                    <p class="sp-form-note">Prices must be non-negative. Keep stock at zero when an item is unavailable; don't delete parts referenced by completed service records.</p>
+                    <button class="sp-button sp-button-primary" type="submit">Save inventory item ↗</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="sp-panel" aria-labelledby="sp-inventory-title">
+            <div class="sp-inventory-head">
+                <div><p class="sp-eyebrow">WORKSHOP STOCK</p><h2 id="sp-inventory-title">Current inventory</h2><p class="sp-panel-sub">Search, filter, edit or retire a stock item.</p></div>
+            </div>
+            <div class="sp-inventory-tools" style="margin-bottom:14px">
+                <input class="sp-search" type="search" id="spSearch" placeholder="Search parts or categories…" aria-label="Search inventory">
+                <select class="sp-filter" id="spCategoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+                <select class="sp-filter" id="spStockFilter" aria-label="Filter by stock status"><option value="">All stock levels</option><option value="available">Available</option><option value="low">Low stock</option><option value="empty">Out of stock</option></select>
+            </div>
+
+            <div class="sp-table-wrap">
+                <table class="sp-table">
+                    <thead><tr><th>Part / product</th><th>Category</th><th>Unit price</th><th>Quantity</th><th>Actions</th></tr></thead>
+                    <tbody id="spInventoryRows">
+                    {% for part in parts %}
+                        <tr data-name="{{ part.name|lower }}" data-category="{{ part.category|lower }}" data-stock="{{ part.stock_quantity }}">
+                            <td><div class="sp-part-cell"><span class="sp-part-image">{% if part.image %}<img src="{{ part.image.url }}" alt="{{ part.name }}" loading="lazy">{% elif part.image_asset %}<img src="{% static 'images/products/' %}{{ part.image_asset }}" alt="{{ part.name }}" loading="lazy">{% else %}<span class="sp-part-fallback">{{ part.name|slice:":1"|upper }}</span>{% endif %}</span><span><strong class="sp-part-name">{{ part.name }}</strong><small class="sp-part-id">PART / MC-{{ part.pk|stringformat:"04d" }}</small></span></div></td>
+                            <td><span class="sp-category">{{ part.category }}</span></td>
+                            <td><span class="sp-price">₹{{ part.unit_price|floatformat:2 }}</span></td>
+                            <td>{% if part.stock_quantity == 0 %}<span class="sp-stock empty"><i class="sp-stock-dot"></i> Out of stock</span>{% elif part.stock_quantity <= 5 %}<span class="sp-stock low"><i class="sp-stock-dot"></i>{{ part.stock_quantity }} · Low</span>{% else %}<span class="sp-stock"><i class="sp-stock-dot"></i>{{ part.stock_quantity }} · Available</span>{% endif %}</td>
+                            <td><div class="sp-actions"><a class="sp-button sp-button-secondary" href="{% url 'sparepart_edit' part.pk %}">Edit</a><form method="post" action="{% url 'sparepart_delete' part.pk %}" class="sp-inline-form" onsubmit="return confirm('Delete {{ part.name|escapejs }} from inventory? If this part is used in a service record, deletion will be blocked.');">{% csrf_token %}<button class="sp-button sp-button-danger" type="submit">Delete</button></form></div></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5"><div class="sp-empty"><span class="sp-empty-mark">＋</span><h3>Your inventory starts here.</h3><p>Add the first workshop stock item using the entry form. It will be stored in the SparePart database table.</p></div></td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="sp-footnote" id="spResultCount">{{ parts|length }} inventory item{{ parts|length|pluralize }} shown. Stock is stored in <strong>SparePart</strong>; completed usage is linked through <strong>ServiceRecordPart</strong> to preserve the unit price at the time of service.</p>
+        </section>
+    </div>
+</div>
+
+<script>
+(function () {
+    const rows = Array.from(document.querySelectorAll("#spInventoryRows tr[data-name]"));
+    const search = document.getElementById("spSearch");
+    const category = document.getElementById("spCategoryFilter");
+    const stockFilter = document.getElementById("spStockFilter");
+    const resultCount = document.getElementById("spResultCount");
+    const totalUnits = document.getElementById("spTotalUnits");
+    const lowStock = document.getElementById("spLowStock");
+
+    const categories = [...new Set(rows.map(row => row.dataset.category).filter(Boolean))].sort();
+    categories.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value.replace(/\b\w/g, char => char.toUpperCase());
+        category.appendChild(option);
+    });
+
+    const stockValues = rows.map(row => Number.parseInt(row.dataset.stock || "0", 10)).filter(Number.isFinite);
+    totalUnits.textContent = stockValues.reduce((sum, value) => sum + value, 0).toLocaleString("en-IN");
+    lowStock.textContent = stockValues.filter(value => value <= 5).length.toString().padStart(2, "0");
+
+    function applyFilters() {
+        const term = (search.value || "").trim().toLowerCase();
+        const selectedCategory = category.value;
+        const selectedStock = stockFilter.value;
+        let visible = 0;
+        rows.forEach(row => {
+            const stock = Number.parseInt(row.dataset.stock || "0", 10);
+            const matchText = row.dataset.name.includes(term) || row.dataset.category.includes(term);
+            const matchCategory = !selectedCategory || row.dataset.category === selectedCategory;
+            const matchStock = !selectedStock || (selectedStock === "empty" ? stock === 0 : selectedStock === "low" ? stock > 0 && stock <= 5 : stock > 5);
+            const show = matchText && matchCategory && matchStock;
+            row.hidden = !show;
+            if (show) visible++;
+        });
+        resultCount.textContent = visible + " of " + rows.length + " inventory item" + (rows.length === 1 ? "" : "s") + " shown. Stock is stored in SparePart; completed usage is linked through ServiceRecordPart to preserve the unit price at the time of service.";
+    }
+    [search, category, stockFilter].forEach(control => control.addEventListener(control === search ? "input" : "change", applyFilters));
+
+    const imageInput = document.getElementById("id_image");
+    const imagePreview = document.getElementById("spImagePreview");
+    if (imageInput && imagePreview) {
+        imageInput.addEventListener("change", () => {
+            const file = imageInput.files && imageInput.files[0];
+            if (!file) {
+                imagePreview.removeAttribute("src");
+                imagePreview.classList.remove("is-visible");
+                return;
+            }
+            if (!file.type.startsWith("image/")) {
+                imageInput.value = "";
+                imagePreview.removeAttribute("src");
+                imagePreview.classList.remove("is-visible");
+                return;
+            }
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.classList.add("is-visible");
+        });
+    }
+})();
+</script>
+{% endblock %}

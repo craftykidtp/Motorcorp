@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="SWINGARM">
+<rect width="800" height="520" rx="28" fill="#f4f4ee"/>
+<g fill="none" stroke="#071317" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M215 170L580 320L570 370L205 220Z"/><circle cx="215" cy="195" r="36"/><circle cx="580" cy="345" r="42"/><path d="M250 195L540 345"/><path d="M120 90H680M120 420H680" stroke="#02A0A0" stroke-width="2" stroke-dasharray="8 12"/><circle cx="400" cy="255" r="188" stroke="#d5ddd7" stroke-width="2" stroke-dasharray="3 9"/></g>
+<g fill="none" stroke="#02A0A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></g>
+<path d="M55 440H745" stroke="#c5cfca" stroke-width="2"/><text x="58" y="478" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4" fill="#071317">MOTORCORP / COMPONENT STUDY</text>
+<text x="742" y="478" text-anchor="end" font-family="Arial,sans-serif" font-size="15" letter-spacing="2" fill="#02A0A0">TECHNICAL INDEX</text><text x="400" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="4" fill="#071317">SWINGARM</text></svg>

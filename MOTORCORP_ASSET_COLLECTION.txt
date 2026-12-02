@@ -1,0 +1,42 @@
+MOTORCORP ASSET INDEX
+
+MOTORCYCLE PHOTOGRAPHS (10 - LOCAL WEBP FILES)
+djangoapp/static/images/bikes/triumph_speed_400.webp
+djangoapp/static/images/bikes/triumph_scrambler_400x.webp
+djangoapp/static/images/bikes/royal_enfield_classic_350.webp
+djangoapp/static/images/bikes/royal_enfield_continental_gt_650.webp
+djangoapp/static/images/bikes/royal_enfield_himalayan_450.webp
+djangoapp/static/images/bikes/ktm_390_duke.webp
+djangoapp/static/images/bikes/ktm_rc_390.webp
+djangoapp/static/images/bikes/yamaha_mt15.webp
+djangoapp/static/images/bikes/tvs_apache_rtr310.webp
+djangoapp/static/images/bikes/bmw_g310r.webp
+
+PRODUCT PHOTOGRAPHS
+djangoapp/static/images/products/engine_oil_10w40.webp
+djangoapp/static/images/products/engine_oil_10w50.webp
+djangoapp/static/images/products/brake_fluid_dot4.webp
+djangoapp/static/images/products/brake_fluid_dot51.webp
+djangoapp/static/images/products/oil_filter.webp
+djangoapp/static/images/products/air_filter.webp
+djangoapp/static/images/products/front_brake_pads.webp
+djangoapp/static/images/products/rear_brake_pads.webp
+djangoapp/static/images/products/chain_lubricant.webp
+
+ENGINEERING COMPONENT ILLUSTRATIONS (13 SVG FILES)
+djangoapp/static/images/components/component_frame.svg
+djangoapp/static/images/components/component_engine.svg
+djangoapp/static/images/components/component_tank.svg
+djangoapp/static/images/components/component_front-fork.svg
+djangoapp/static/images/components/component_front-wheel.svg
+djangoapp/static/images/components/component_rear-wheel.svg
+djangoapp/static/images/components/component_brakes.svg
+djangoapp/static/images/components/component_swingarm.svg
+djangoapp/static/images/components/component_rear-shock.svg
+djangoapp/static/images/components/component_exhaust.svg
+djangoapp/static/images/components/component_drivetrain.svg
+djangoapp/static/images/components/component_controls.svg
+djangoapp/static/images/components/component_bodywork.svg
+
+ENGINEERING LAB
+The current Engineering Lab is a 2D SVG/vector exploded assembly explorer backed by the MotorcycleComponent and MotorcycleModelComponent database tables. No GLB or GLTF files are required or included.
